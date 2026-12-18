@@ -1,0 +1,13 @@
+event_id,timestamp,user,source,status,detail
+C01,2026-12-17T14:10:00Z,ava@northline.example,SOC,observed,sign-in sequence queued for review
+C02,2026-12-17T14:20:00Z,ava@northline.example,Service Desk,confirmed,user reached through verified alternate contact; denies sign-in and rule
+C03,2026-12-17T14:21:00Z,devon@northline.example,Service Desk,confirmed,user verified password entry errors on managed device
+C04,2026-12-17T14:24:00Z,ava@northline.example,SOC,approved,incident lead approved identity containment and Exchange evidence collection
+C05,2026-12-17T14:30:00Z,ava@northline.example,Identity,recorded,sign-in disabled and session revocation requested
+C06,2026-12-17T14:40:00Z,ava@northline.example,Exchange,recorded,forwarding rule details preserved before removal
+C07,2026-12-17T15:01:00Z,ava@northline.example,Identity,recorded,password reset and approved factors reviewed
+C08,2026-12-17T15:08:00Z,ava@northline.example,Exchange,scoped,trace export shows no delivered forwards for scoped target from 14:08 to 15:00 UTC
+C09,2026-12-17T15:22:00Z,ava@northline.example,Endpoint,scoped,no related endpoint alert in summary for AVA-LT01 within case window; no forensic image
+C10,2026-12-17T15:40:00Z,ava@northline.example,Identity,scoped,directory audit summary records no new MFA method or role assignment within case window
+C11,2026-12-17T16:05:00Z,ava@northline.example,Incident Lead,approved,approved account re-enable from managed device following review
+C12,2026-12-18T16:15:00Z,ava@northline.example,SOC,scoped,exercise follow-up records no recurrence in scoped sign-in and mailbox review; data is illustrative

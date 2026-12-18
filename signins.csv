@@ -1,0 +1,16 @@
+event_id,timestamp,user,ip,outcome,event_type,app,device,detail
+S01,2026-12-14T15:02:00Z,ava@northline.example,192.0.2.15,success,interactive,Outlook,AVA-LT01,managed device
+S02,2026-12-16T14:48:00Z,ava@northline.example,192.0.2.15,success,interactive,Outlook,AVA-LT01,managed device
+S03,2026-12-17T14:01:00Z,ava@northline.example,203.0.113.77,failure,interactive,Outlook,,invalid credentials
+S04,2026-12-17T14:03:00Z,ava@northline.example,203.0.113.77,failure,interactive,Outlook,,invalid credentials
+S05,2026-12-17T14:05:00Z,ava@northline.example,203.0.113.77,failure,interactive,Outlook,,authentication interrupted
+S06,2026-12-17T14:08:00Z,ava@northline.example,203.0.113.77,success,interactive,Outlook,,device ID absent and MFA marked satisfied by claim
+S07,2026-12-17T14:14:00Z,ava@northline.example,203.0.113.77,success,noninteractive,Exchange Online,,session linkage unavailable
+S08,2026-12-17T14:36:00Z,ava@northline.example,203.0.113.77,failure,noninteractive,Exchange Online,,request rejected
+S09,2026-12-17T16:10:00Z,ava@northline.example,192.0.2.15,success,interactive,Outlook,AVA-LT01,managed device after approval
+S10,2026-12-17T14:02:00Z,devon@northline.example,198.51.100.20,failure,interactive,Outlook,DEV-LT01,invalid credentials
+S11,2026-12-17T14:04:00Z,devon@northline.example,198.51.100.20,failure,interactive,Outlook,DEV-LT01,invalid credentials
+S12,2026-12-17T14:06:00Z,devon@northline.example,198.51.100.20,failure,interactive,Outlook,DEV-LT01,invalid credentials
+S13,2026-12-17T14:07:00Z,devon@northline.example,198.51.100.20,success,interactive,Outlook,DEV-LT01,managed device
+S14,2026-12-17T14:09:00Z,jules@northline.example,203.0.113.77,failure,interactive,Outlook,,invalid credentials
+S15,2026-12-17T14:42:00Z,jules@northline.example,192.0.2.22,success,interactive,Outlook,JUL-LT01,managed device

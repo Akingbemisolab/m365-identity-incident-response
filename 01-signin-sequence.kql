@@ -1,0 +1,26 @@
+// Microsoft Sentinel: interactive sign-in review. Set the incident window in UTC.
+// Match same identity + IP, and count only distinct failed events strictly before success.
+// ResultType 0 is success; all other result codes need analyst review (not all are bad passwords).
+let Start = datetime(2026-12-17T14:00:00Z);
+let End = datetime(2026-12-17T17:00:00Z);
+let Window = 10m;
+let Observed = materialize(
+    SigninLogs
+    | where TimeGenerated between ((Start - Window) .. End)
+    | extend Account=tolower(UserPrincipalName), SrcIp=IPAddress, Result=tostring(ResultType)
+    | where IsInteractive == true and isnotempty(Account) and isnotempty(SrcIp)
+);
+let Failed =
+    Observed | where Result != "0" and isnotempty(Id)
+    | project Account, SrcIp, FailedAt=TimeGenerated, FailedID=Id, FailureCode=Result;
+Observed
+| where TimeGenerated >= Start and Result == "0" and isnotempty(Id)
+| project Account, SrcIp, SucceededAt=TimeGenerated, SuccessID=Id, AppDisplayName
+| join kind=inner Failed on Account, SrcIp
+| where FailedAt >= SucceededAt - Window and FailedAt < SucceededAt
+| summarize FailedIds=make_set(FailedID, 1000), FailureCodes=make_set(FailureCode),
+    FirstFailed=min(FailedAt), LastFailed=max(FailedAt)
+    by Account, SrcIp, SuccessID, SucceededAt, AppDisplayName
+| extend Failures=array_length(FailedIds)
+| where Failures >= 3
+| order by SucceededAt asc

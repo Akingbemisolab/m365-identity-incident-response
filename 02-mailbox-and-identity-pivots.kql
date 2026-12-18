@@ -1,0 +1,39 @@
+// Run each section separately. Set user, IP, and time range to authorized case values.
+// A same-user/IP/time match is corroboration, not proof of a shared session.
+
+// A. Exchange audit timeline. ClientIP formatting can vary; inspect raw values.
+let Start=datetime(2026-12-17T14:00:00Z);
+let End=datetime(2026-12-17T17:00:00Z);
+let Who="ava@northline.example";
+OfficeActivity
+| where TimeGenerated between (Start .. End)
+| where OfficeWorkload =~ "Exchange"
+| where UserId =~ Who or MailboxOwnerUPN =~ Who
+| where Operation in~ ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules",
+    "Remove-InboxRule", "MailItemsAccessed", "Set-Mailbox", "Add-MailboxPermission")
+| project TimeGenerated, UserId, MailboxOwnerUPN, ClientIP, Operation, ResultStatus, Parameters
+| order by TimeGenerated asc
+
+// B. Interactive and noninteractive activity. Run independently of section A.
+let Start=datetime(2026-12-17T14:00:00Z);
+let End=datetime(2026-12-17T17:00:00Z);
+let Who="ava@northline.example";
+let Source="203.0.113.77";
+union isfuzzy=true withsource=LogTable SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated between (Start .. End)
+| where UserPrincipalName =~ Who or IPAddress == Source
+| project TimeGenerated, LogTable, UserPrincipalName, IPAddress,
+    Result=tostring(column_ifexists("ResultType", "")), AppDisplayName,
+    CorrelationId=tostring(column_ifexists("CorrelationId", "")), DeviceDetail
+| order by TimeGenerated asc
+
+// C. Directory change review. Read raw target details for roles, MFA and app grants.
+let Start=datetime(2026-12-17T14:00:00Z);
+let End=datetime(2026-12-17T17:00:00Z);
+let Who="ava@northline.example";
+AuditLogs
+| where TimeGenerated between (Start .. End)
+| mv-expand Target=TargetResources
+| where tostring(Target.userPrincipalName) =~ Who or tostring(InitiatedBy.user.userPrincipalName) =~ Who
+| project TimeGenerated, OperationName, Result, InitiatedBy, Target, CorrelationId
+| order by TimeGenerated asc

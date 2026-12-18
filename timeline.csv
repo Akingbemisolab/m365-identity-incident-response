@@ -1,0 +1,33 @@
+utc,event_id,source,identity,ip,action,result,detail
+2026-12-14T15:02:00Z,S01,signins.csv,ava@northline.example,192.0.2.15,interactive sign-in,success,managed device
+2026-12-16T14:48:00Z,S02,signins.csv,ava@northline.example,192.0.2.15,interactive sign-in,success,managed device
+2026-12-16T15:00:00Z,M01,mailbox.csv,ava@northline.example,192.0.2.15,MailItemsAccessed,success,baseline mailbox activity
+2026-12-17T14:01:00Z,S03,signins.csv,ava@northline.example,203.0.113.77,interactive sign-in,failure,invalid credentials
+2026-12-17T14:02:00Z,S10,signins.csv,devon@northline.example,198.51.100.20,interactive sign-in,failure,invalid credentials
+2026-12-17T14:03:00Z,S04,signins.csv,ava@northline.example,203.0.113.77,interactive sign-in,failure,invalid credentials
+2026-12-17T14:04:00Z,S11,signins.csv,devon@northline.example,198.51.100.20,interactive sign-in,failure,invalid credentials
+2026-12-17T14:05:00Z,S05,signins.csv,ava@northline.example,203.0.113.77,interactive sign-in,failure,authentication interrupted
+2026-12-17T14:06:00Z,S12,signins.csv,devon@northline.example,198.51.100.20,interactive sign-in,failure,invalid credentials
+2026-12-17T14:07:00Z,S13,signins.csv,devon@northline.example,198.51.100.20,interactive sign-in,success,managed device
+2026-12-17T14:08:00Z,S06,signins.csv,ava@northline.example,203.0.113.77,interactive sign-in,success,device ID absent and MFA marked satisfied by claim
+2026-12-17T14:09:00Z,S14,signins.csv,jules@northline.example,203.0.113.77,interactive sign-in,failure,invalid credentials
+2026-12-17T14:10:00Z,C01,case_context.csv,ava@northline.example,,SOC,observed,sign-in sequence queued for review
+2026-12-17T14:11:00Z,M02,mailbox.csv,ava@northline.example,203.0.113.77,New-InboxRule,success,external forwarding target review@external.example
+2026-12-17T14:12:00Z,M03,mailbox.csv,ava@northline.example,203.0.113.77,MailItemsAccessed,success,mail access audit entry; contents not included
+2026-12-17T14:12:00Z,M06,mailbox.csv,devon@northline.example,198.51.100.20,MailItemsAccessed,success,routine mailbox access
+2026-12-17T14:14:00Z,S07,signins.csv,ava@northline.example,203.0.113.77,noninteractive sign-in,success,session linkage unavailable
+2026-12-17T14:20:00Z,C02,case_context.csv,ava@northline.example,,Service Desk,confirmed,user reached through verified alternate contact; denies sign-in and rule
+2026-12-17T14:21:00Z,C03,case_context.csv,devon@northline.example,,Service Desk,confirmed,user verified password entry errors on managed device
+2026-12-17T14:24:00Z,C04,case_context.csv,ava@northline.example,,SOC,approved,incident lead approved identity containment and Exchange evidence collection
+2026-12-17T14:30:00Z,C05,case_context.csv,ava@northline.example,,Identity,recorded,sign-in disabled and session revocation requested
+2026-12-17T14:36:00Z,S08,signins.csv,ava@northline.example,203.0.113.77,noninteractive sign-in,failure,request rejected
+2026-12-17T14:40:00Z,C06,case_context.csv,ava@northline.example,,Exchange,recorded,forwarding rule details preserved before removal
+2026-12-17T14:46:00Z,M04,mailbox.csv,ava@northline.example,192.0.2.200,Remove-InboxRule,success,approved Exchange admin action
+2026-12-17T15:01:00Z,C07,case_context.csv,ava@northline.example,,Identity,recorded,password reset and approved factors reviewed
+2026-12-17T15:08:00Z,C08,case_context.csv,ava@northline.example,,Exchange,scoped,trace export shows no delivered forwards for scoped target from 14:08 to 15:00 UTC
+2026-12-17T15:22:00Z,C09,case_context.csv,ava@northline.example,,Endpoint,scoped,no related endpoint alert in summary for AVA-LT01 within case window; no forensic image
+2026-12-17T15:40:00Z,C10,case_context.csv,ava@northline.example,,Identity,scoped,directory audit summary records no new MFA method or role assignment within case window
+2026-12-17T16:05:00Z,C11,case_context.csv,ava@northline.example,,Incident Lead,approved,approved account re-enable from managed device following review
+2026-12-17T16:10:00Z,S09,signins.csv,ava@northline.example,192.0.2.15,interactive sign-in,success,managed device after approval
+2026-12-17T16:14:00Z,M05,mailbox.csv,ava@northline.example,192.0.2.15,MailItemsAccessed,success,managed device after recovery
+2026-12-18T16:15:00Z,C12,case_context.csv,ava@northline.example,,SOC,scoped,exercise follow-up records no recurrence in scoped sign-in and mailbox review; data is illustrative

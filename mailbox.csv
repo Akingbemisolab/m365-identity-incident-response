@@ -1,0 +1,7 @@
+event_id,timestamp,user,ip,operation,result,detail
+M01,2026-12-16T15:00:00Z,ava@northline.example,192.0.2.15,MailItemsAccessed,success,baseline mailbox activity
+M02,2026-12-17T14:11:00Z,ava@northline.example,203.0.113.77,New-InboxRule,success,external forwarding target review@external.example
+M03,2026-12-17T14:12:00Z,ava@northline.example,203.0.113.77,MailItemsAccessed,success,mail access audit entry; contents not included
+M04,2026-12-17T14:46:00Z,ava@northline.example,192.0.2.200,Remove-InboxRule,success,approved Exchange admin action
+M05,2026-12-17T16:14:00Z,ava@northline.example,192.0.2.15,MailItemsAccessed,success,managed device after recovery
+M06,2026-12-17T14:12:00Z,devon@northline.example,198.51.100.20,MailItemsAccessed,success,routine mailbox access
